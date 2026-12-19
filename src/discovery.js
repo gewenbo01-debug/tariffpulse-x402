@@ -183,12 +183,16 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "lookupUsitcHts",
           summary: "Live USITC HTS search with 8-to-10-digit inheritance ($0.002 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
+          },
           parameters: [
             { name: "query", in: "query", required: false, schema: { type: "string", default: DEFAULT_HTS_QUERY } },
             { name: "limit", in: "query", required: false, schema: { type: "integer", default: 10 } },
           ],
           responses: {
-            "200": { description: "USITC HTS tariff schedule JSON" },
+            "200": { description: "USITC HTS tariff schedule JSON", content: { "application/json": { example: sampleLookup } } },
             "402": { description: "x402 Payment Required ($0.002 USDC Base)" },
           },
         },
@@ -197,6 +201,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "calculateImportDuty",
           summary: "Live origin-aware duty, MPF/HMF, de minimis & VAT calculation ($0.003 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.003", currency: "USD" },
+          },
           parameters: [
             { name: "query", in: "query", required: false, schema: { type: "string", default: "6109.10.00.04" } },
             { name: "originCountry", in: "query", required: false, schema: { type: "string", default: DEFAULT_ORIGIN } },
@@ -204,7 +212,7 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
             { name: "customsValueUsd", in: "query", required: false, schema: { type: "number", default: 5000 } },
           ],
           responses: {
-            "200": { description: "Customs duty & VAT breakdown JSON" },
+            "200": { description: "Customs duty & VAT breakdown JSON", content: { "application/json": { example: sampleDuty } } },
             "402": { description: "x402 Payment Required ($0.003 USDC Base)" },
           },
         },
@@ -213,6 +221,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         post: {
           operationId: "allocateLandedCost",
           summary: "Multi-SKU freight, duty, MPF/HMF & VAT landed cost allocation ($0.005 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.005", currency: "USD" },
+          },
           requestBody: {
             required: true,
             content: {
@@ -232,9 +244,17 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
             },
           },
           responses: {
-            "200": { description: "Per-SKU landed cost allocation JSON" },
+            "200": { description: "Per-SKU landed cost allocation JSON", content: { "application/json": { example: sampleLanded } } },
             "402": { description: "x402 Payment Required ($0.005 USDC Base)" },
           },
+        },
+      },
+      "/mcp": {
+        post: {
+          operationId: "callMcp",
+          summary: "Streamable HTTP MCP endpoint",
+          security: [],
+          responses: { "200": { description: "JSON-RPC 2.0 MCP response" } },
         },
       },
     },
