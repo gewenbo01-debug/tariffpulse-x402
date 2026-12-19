@@ -1,0 +1,35 @@
+{
+  "name": "tariffpulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key USITC Harmonized Tariff Schedule (HTS) lookup, FTA duty & Section 301 calculator, 22-country de minimis + VAT & multi-SKU landed cost allocation API via Base USDC x402 & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "tariffpulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "tariff",
+    "hts",
+    "usitc",
+    "hs-code",
+    "customs-duty",
+    "landed-cost",
+    "de-minimis",
+    "import-vat",
+    "usmca",
+    "supply-chain",
+    "ai-agent",
+    "mcp",
+    "x402",
+    "usdc"
+  ],
+  "author": "Gewenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

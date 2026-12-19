@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/tariffpulse-x402",
+  "description": "Zero-key USITC HTS tariff lookup, FTA & MPF/HMF duty calculator, and multi-SKU landed cost MCP.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/tariffpulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tariff.psyverse.fun/mcp"
+    }
+  ]
+}
