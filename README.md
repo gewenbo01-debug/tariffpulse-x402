@@ -1,5 +1,7 @@
 # TariffPulse x402 — USITC HTS Lookup, FTA Duty & Multi-SKU Landed Cost Engine
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-tariffpulse-x402-d2762630/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-tariffpulse-x402-d2762630)
+
 Zero-API-key USITC Harmonized Tariff Schedule (HTS) lookup, 8-to-10-digit rate inheritance, USMCA/FTA duty elimination, CBP MPF/HMF fees, 22-country de minimis & VAT rules, and multi-SKU landed cost allocation via **Base USDC x402** & **MCP**.
 
 - **Live:** [tariff.psyverse.fun](https://tariff.psyverse.fun)
